@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*~
+
+.env
+.env.local
+.env.*.local
+
+.vscode/
+.idea/
+*.sublime-*
+
+node_modules/

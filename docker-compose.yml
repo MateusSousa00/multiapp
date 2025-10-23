@@ -1,0 +1,51 @@
+services:
+  backend:
+    build: ./backend-dotnet
+    container_name: multiapp-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5000
+    networks:
+      - multiapp-network
+    restart: unless-stopped
+
+  nextjs:
+    build: ./frontend-nextjs
+    container_name: multiapp-nextjs
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - backend
+    networks:
+      - multiapp-network
+    restart: unless-stopped
+
+  angular1:
+    build: ./frontend-angular1
+    container_name: multiapp-angular1
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - multiapp-network
+    restart: unless-stopped
+
+  angular2:
+    build: ./frontend-angular2
+    container_name: multiapp-angular2
+    ports:
+      - "4201:80"
+    depends_on:
+      - backend
+    networks:
+      - multiapp-network
+    restart: unless-stopped
+
+networks:
+  multiapp-network:
+    driver: bridge

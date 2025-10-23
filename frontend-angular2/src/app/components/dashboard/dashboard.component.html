@@ -1,0 +1,78 @@
+<div *ngIf="loading" class="loading">
+  <div class="spinner"></div>
+  <p>Loading dashboard...</p>
+</div>
+
+<div *ngIf="!loading && user" class="dashboard">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p class="welcome">Welcome back, {{ user.name }}</p>
+      </div>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon pending">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <p class="stat-label">Pending</p>
+          <p class="stat-value">2</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon approved">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <p class="stat-label">Approved</p>
+          <p class="stat-value">1</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon total">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <p class="stat-label">Total Applications</p>
+          <p class="stat-value">3</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Applications Table -->
+    <div class="applications-section">
+      <h2>Recent Applications</h2>
+      <div class="applications-grid">
+        <div *ngFor="let app of applications" class="app-card" (click)="viewApplication(app)">
+          <div class="app-header">
+            <h3>{{ app.title }}</h3>
+            <span class="status-badge" [class]="app.status">
+              {{ app.status }}
+            </span>
+          </div>
+          <p class="app-description">{{ app.description }}</p>
+          <div class="app-footer">
+            <span class="app-date">{{ app.date }}</span>
+            <span class="app-action">View Details →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
